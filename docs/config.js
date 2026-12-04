@@ -79,7 +79,8 @@ window.XV = {
       b.disabled = false; b.textContent = "ENTRAR";
       if (error) {
         const credenciales = error.status >= 400 && error.status < 500;
-        w.querySelector(".e").textContent = credenciales ? "Correo o contraseña incorrectos."
+        const motivo = { email_not_confirmed: "Ese correo no está confirmado en Supabase (Authentication → Users).", invalid_credentials: "Correo o contraseña incorrectos." }[error.code];
+        w.querySelector(".e").textContent = credenciales ? (motivo || "No se pudo entrar: " + error.message)
           : "No hay conexión con el servidor de fotos. Revisa tu internet o que el proyecto de Supabase esté activo (no pausado).";
         return;
       }
