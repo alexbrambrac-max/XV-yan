@@ -77,7 +77,12 @@ window.XV = {
       e.preventDefault(); const b = w.querySelector("button"); b.disabled = true; b.textContent = "ENTRANDO…";
       const { data, error } = await XV.db.auth.signInWithPassword({ email: w.querySelector("#xvCorreo").value.trim(), password: w.querySelector("#xvPass").value });
       b.disabled = false; b.textContent = "ENTRAR";
-      if (error) { w.querySelector(".e").textContent = "Correo o contraseña incorrectos."; return; }
+      if (error) {
+        const credenciales = error.status >= 400 && error.status < 500;
+        w.querySelector(".e").textContent = credenciales ? "Correo o contraseña incorrectos."
+          : "No hay conexión con el servidor de fotos. Revisa tu internet o que el proyecto de Supabase esté activo (no pausado).";
+        return;
+      }
       w.remove(); alEntrar(data.session);
     };
   };
