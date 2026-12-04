@@ -51,11 +51,29 @@ window.XV = {
     document.body.append(d);
   };
 
-  /* Inicio de sesión de los dueños (pantalla, galería y panel) */
+  /* Acceso de los dueños SIN correo ni contraseña: los enlaces llevan ?clave=…
+     La clave se recuerda en esa computadora y se quita de la barra de direcciones.
+     Por dentro es la contraseña de una cuenta interna de Supabase (XV.CUENTA). */
+  XV.CUENTA = "pantalla@xv-yan.app";
+  async function entrar(clave) {
+    const { data, error } = await XV.db.auth.signInWithPassword({ email: XV.CUENTA, password: clave });
+    if (error) return { ok: false, error };
+    try { localStorage.setItem("xv-clave", clave); } catch {}
+    return { ok: true, session: data.session };
+  }
+  const textoError = (error) => error && error.status >= 400 && error.status < 500
+    ? "Esa clave no es correcta. Abre el enlace completo que incluye la clave."
+    : "No hay conexión con el servidor de fotos. Revisa tu internet o que el proyecto de Supabase esté activo (no pausado).";
   XV.sesion = async function (alEntrar) {
     if (!XV.listo) { XV.avisoConfig(); return; }
+    const url = new URL(location.href), deUrl = url.searchParams.get("clave");
+    if (deUrl) { url.searchParams.delete("clave"); history.replaceState(null, "", url); }
     const { data } = await XV.db.auth.getSession();
-    if (data.session) return alEntrar(data.session);
+    if (data.session && !deUrl) return alEntrar(data.session);
+    let clave = deUrl; if (!clave) { try { clave = localStorage.getItem("xv-clave"); } catch {} }
+    let ultimoError = null;
+    if (clave) { const r = await entrar(clave); if (r.ok) return alEntrar(r.session); ultimoError = r.error; }
+    // Respaldo: un solo campo para la clave (sin correo)
     const css = document.createElement("style");
     css.textContent = `.xv-login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse 80% 70% at 50% 30%,#6a1830,#3d0a1a 60%,#22050f);font-family:"Cormorant Garamond",Georgia,serif;color:#fbf3e4}
 .xv-login form{width:min(100%,380px);display:grid;gap:14px;text-align:center}
@@ -68,24 +86,18 @@ window.XV = {
 .xv-login .e{min-height:18px;font:500 13px Montserrat,system-ui,sans-serif;color:#ffc2c2}`;
     document.head.append(css);
     const w = document.createElement("div"); w.className = "xv-login";
-    w.innerHTML = `<form><div class="c">MIS XV AÑOS</div><div class="s">Yan</div><p>Acceso solo para los dueños</p>
-      <label>CORREO<input type="email" id="xvCorreo" autocomplete="username" required></label>
-      <label>CONTRASEÑA<input type="password" id="xvPass" autocomplete="current-password" required></label>
+    w.innerHTML = `<form><div class="c">MIS XV AÑOS</div><div class="s">Yan</div><p>Abre el enlace que incluye la clave, o escríbela aquí</p>
+      <label>CLAVE DE ACCESO<input type="text" id="xvClave" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
       <div class="e" role="alert"></div><button type="submit">ENTRAR</button></form>`;
     document.body.append(w);
+    if (ultimoError) w.querySelector(".e").textContent = textoError(ultimoError);
     w.querySelector("form").onsubmit = async (e) => {
       e.preventDefault(); const b = w.querySelector("button"); b.disabled = true; b.textContent = "ENTRANDO…";
-      const { data, error } = await XV.db.auth.signInWithPassword({ email: w.querySelector("#xvCorreo").value.trim(), password: w.querySelector("#xvPass").value });
+      const r = await entrar(w.querySelector("#xvClave").value.trim());
       b.disabled = false; b.textContent = "ENTRAR";
-      if (error) {
-        const credenciales = error.status >= 400 && error.status < 500;
-        const motivo = { email_not_confirmed: "Ese correo no está confirmado en Supabase (Authentication → Users).", invalid_credentials: "Correo o contraseña incorrectos." }[error.code];
-        w.querySelector(".e").textContent = credenciales ? (motivo || "No se pudo entrar: " + error.message)
-          : "No hay conexión con el servidor de fotos. Revisa tu internet o que el proyecto de Supabase esté activo (no pausado).";
-        return;
-      }
-      w.remove(); alEntrar(data.session);
+      if (!r.ok) { w.querySelector(".e").textContent = textoError(r.error); return; }
+      w.remove(); alEntrar(r.session);
     };
   };
-  XV.salir = async function () { await XV.db.auth.signOut(); location.reload(); };
+  XV.salir = async function () { try { localStorage.removeItem("xv-clave"); } catch {} await XV.db.auth.signOut(); location.reload(); };
 })();

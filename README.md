@@ -27,7 +27,7 @@ Los invitados **solo pueden subir**: no pueden ver, listar ni borrar fotos. Eso 
 1. Crea un proyecto gratis en [supabase.com](https://supabase.com).
 2. **SQL Editor → New query**: pega `supabase/setup.sql` y dale **Run**. (Si tu proyecto ya existía, corre también `supabase/02-revision.sql`.)
 3. **Authentication → Sign In / Providers**: apaga **Allow new users to sign up**, para que nadie más pueda crear cuenta.
-4. **Authentication → Users → Add user → Create new user**: correo y contraseña de los dueños (marca *Auto Confirm User*).
+4. **Acceso sin contraseña:** corre `supabase/03-acceso.sql` cambiando `TU-CLAVE` por una clave secreta. Los enlaces de `/dj/`, `/pantalla/`, `/galeria/` y `/admin/` se abren con `?clave=TU-CLAVE` y la computadora la recuerda.
 5. **Project Settings → API** (o **API Keys**): copia la **Project URL** y la clave **anon / publishable** en `docs/config.js`.
 6. En GitHub: **Settings → Pages → Branch `main`, carpeta `/docs`** → Save.
 
