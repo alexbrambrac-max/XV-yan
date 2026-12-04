@@ -93,6 +93,27 @@ label.btn,label.otra{-webkit-user-select:none;user-select:none;-webkit-tap-highl
 #p3 .gracias{margin-top:12px;font-size:20px;line-height:1.3;text-align:center;color:var(--oro-claro);max-width:290px}
 .destello{position:absolute;border-radius:50%;background:var(--oro-claro);animation:titila 2.4s ease-in-out infinite alternate}
 @keyframes titila{to{opacity:.15;transform:scale(.6)}}
+/* WhatsApp: ofrecer el servicio */
+.wa-tarjeta{width:100%;margin-top:22px;padding:18px 18px 16px;border-radius:16px;border:1.5px solid rgba(216,178,90,.5);background:rgba(251,243,228,.06);display:grid;gap:10px;text-align:center}
+.wa-tarjeta .t{font-style:italic;font-size:22px;line-height:1.15}
+.wa-tarjeta .s{font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--suave)}
+.btn.wa{height:54px;font-size:14px;letter-spacing:.14em;color:#fff;background:linear-gradient(180deg,#2fd774,#1da851);box-shadow:0 10px 24px rgba(8,0,3,.45);text-decoration:none}
+.wa-link{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:11px;letter-spacing:.1em;color:var(--oro-claro);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(216,178,90,.35)}
+.wa-link svg{color:#2fd774}
+/* Paso 3 compacto: que la oferta de WhatsApp se vea sin deslizar */
+#p3{padding-top:max(26px,env(safe-area-inset-top))}
+#p3 .yan{font-size:46px}
+#p3 .polaroid{margin-top:14px;padding:8px 8px 0}
+#p3 .polaroid .foto{width:min(150px,38vw);height:min(176px,45vw)}
+#p3 .polaroid .nom{height:36px;font-size:22px;max-width:min(150px,38vw)}
+#p3 .palomita{width:42px;height:42px;right:-14px;top:-14px}
+#p3 h1{margin-top:18px;font-size:32px}
+#p3 .gracias{margin-top:6px;font-size:17px}
+#p3 .wa-tarjeta{margin-top:16px;padding:14px 14px 12px;gap:8px}
+#p3 .wa-tarjeta .t{font-size:20px}
+.btn.wa{letter-spacing:.08em;font-size:13px;white-space:nowrap}
+#p3 .crece{min-height:14px}
+@media (max-height:600px){#p3 .polaroid .foto{width:118px;height:138px}#p3 .polaroid .nom{max-width:118px}#p3 h1{font-size:28px;margin-top:12px}}
 canvas#chispas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -122,6 +143,7 @@ canvas#chispas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
     <label for="galeria" role="button" tabindex="0" class="btn linea" id="elegir"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f6e3a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>ELEGIR DE MI GALERÍA</label>
   </div>
   <div class="nota">Paso 1 de 2 · Sin descargar apps</div>
+  <a class="wa-link" href="https://wa.me/525541172491?text=%C2%A1Hola%21%20Vi%20la%20pantalla%20de%20selfies%20en%20un%20evento%20y%20me%20interesa%20para%20el%20m%C3%ADo.%20%C2%BFMe%20das%20informaci%C3%B3n%20y%20precios%3F" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 16l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.16.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>¿Quieres esto en tu evento?</a>
 </main>
 
 <!-- Paso 2: vista previa y envío -->
@@ -157,6 +179,11 @@ canvas#chispas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none
   </div>
   <h1>¡Gracias por compartir!</h1>
   <div class="gracias">Tu foto ya va en camino. Voltea a la pantalla, aparecerá en unos segundos.</div>
+  <div class="wa-tarjeta">
+    <div class="t">¿Quieres esta pantalla de selfies en tu evento?</div>
+    <div class="s">BODAS · XV AÑOS · GRADUACIONES · EMPRESAS</div>
+    <a class="btn wa" href="https://wa.me/525541172491?text=%C2%A1Hola%21%20Vi%20la%20pantalla%20de%20selfies%20en%20un%20evento%20y%20me%20interesa%20para%20el%20m%C3%ADo.%20%C2%BFMe%20das%20informaci%C3%B3n%20y%20precios%3F" target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg><span>COTIZA POR WHATSAPP</span></a>
+  </div>
   <div class="crece"></div>
   <div class="acciones">
     <button class="btn oro" type="button" id="mas"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a0611" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>SUBIR OTRA FOTO</span></button>
