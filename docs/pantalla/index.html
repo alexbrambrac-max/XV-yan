@@ -235,11 +235,16 @@ function modo(conFotos){
 
 /* carrusel */
 let actual = null, actualNueva = false, desde = 0, temporizador, ocupado = false;
+/* Rotación justa: al azar, primero las que menos han salido y sin repetir las últimas. */
+const vistas = {}, ultimasMostradas = [];
 function elegir(){
   if (nuevas.length) return {f: nuevas.shift(), nueva: true};
-  if (!ronda.length){ ronda = fotos.slice().sort(() => Math.random() - .5); if (actual && ronda.length > 1 && ronda[0].id === actual.id) ronda.push(ronda.shift()); }
-  while (ronda.length){ const f = ronda.shift(); if (fotos.some((x) => x.id === f.id)) return {f, nueva: false}; }
-  return null;
+  if (!fotos.length) return null;
+  const evitar = new Set(ultimasMostradas.slice(-Math.min(3, fotos.length - 1)));
+  let candidatas = fotos.filter((f) => !evitar.has(f.id)); if (!candidatas.length) candidatas = fotos.slice();
+  const minimo = Math.min(...candidatas.map((f) => vistas[f.id] || 0));
+  const menos = candidatas.filter((f) => (vistas[f.id] || 0) === minimo);
+  return {f: menos[Math.floor(Math.random() * menos.length)], nueva: false};
 }
 async function siguiente(){
   if (ocupado) return; ocupado = true; clearTimeout(temporizador);
@@ -275,6 +280,7 @@ async function siguiente(){
     const b = $("barra"); b.getAnimations().forEach((a) => a.cancel());
     b.animate([{width:"0%"}, {width:"100%"}], {duration: dura, easing:"linear", fill:"forwards"});
     actual = f; actualNueva = nueva; desde = Date.now();
+    vistas[f.id] = (vistas[f.id] || 0) + 1; ultimasMostradas.push(f.id); if (ultimasMostradas.length > 20) ultimasMostradas.shift();
   } finally {
     ocupado = false;
     if (fotos.length) temporizador = setTimeout(siguiente, nuevas.length && !actualNueva ? Math.min(dura, 2500) : dura);
